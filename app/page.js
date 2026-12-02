@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -40,6 +41,7 @@ export default function Home() {
   return (
     <main>
       <h1>Watchlist</h1>
+      <Link href="/watchlist">My Watchlist</Link>
 
       <form onSubmit={handleSearch}>
         <input
