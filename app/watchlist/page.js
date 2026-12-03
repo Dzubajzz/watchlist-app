@@ -72,19 +72,24 @@ export default function WatchlistPage()
 
     return (
         <main>
-            <h1>My Watchlist</h1>
-            <Link href="/">← Back to search</Link>
+            <div className="page-header">
+                <h1>My Watchlist</h1>
+                <Link href="/" className="nav-link">← Back to search</Link>
+            </div>
 
-            <select
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                >
-                <option value="plan_to_watch">Plan to watch</option>
-                <option value="watching">Watching</option>
-                <option value="watched">Watched</option>
-                <option value="all">All</option>
-            </select>
-
+            <div className="filter">
+                <label htmlFor="filter">Filter by status:</label>
+                <select
+                    className="filter-select"
+                    value={filter}
+                    onChange={(e) => setFilter(e.target.value)}
+                    >
+                    <option value="plan_to_watch">Plan to watch</option>
+                    <option value="watching">Watching</option>
+                    <option value="watched">Watched</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
             {message && <p className="message">{message}</p>}
 
             <ul className="grid">

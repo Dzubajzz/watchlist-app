@@ -41,8 +41,12 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Watchlist</h1>
-      <Link href="/watchlist">My Watchlist</Link>
+      <div className="page-header">
+        <h1>Watchlist</h1>
+        <Link href="/watchlist" className="nav-link">
+          My Watchlist
+        </Link>
+      </div>
 
       <form className="search-form" onSubmit={handleSearch}>
         <input
