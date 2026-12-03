@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -43,7 +44,7 @@ export default function Home() {
       <h1>Watchlist</h1>
       <Link href="/watchlist">My Watchlist</Link>
 
-      <form onSubmit={handleSearch}>
+      <form className="search-form" onSubmit={handleSearch}>
         <input
           type="text"
           value={query}
@@ -53,16 +54,33 @@ export default function Home() {
           <button type="submit">Search</button>
       </form>
 
-      {message && <p>{message}</p>}
+      {message && <p className="message">{message}</p>}
 
-      <ul>
-        {results.map((item) => (
-          <li key={`${item.media_type}-${item.tmdb_id}`}>
-            {item.title} ({item.year || 'n/a'}) · {item.media_type === 'tv' ? 'TV' : 'Movie'}
-            <button onClick={() => addToWatchList(item)}>Add</button>
-          </li>
-        ))}
-      </ul>
+      <ul className="grid">
+    {results.map((item) => (
+        <li key={`${item.media_type}-${item.tmdb_id}`} className="card">
+            <div className="poster">
+                {item.poster_path ? (
+                    <Image
+                        src={`https://image.tmdb.org/t/p/w342${item.poster_path}`}
+                        alt={`Poster for ${item.title}`}
+                        fill
+                        sizes="200px"
+                    />
+                ) : (
+                    <div className="no-poster">No poster</div>
+                )}
+            </div>
+            <div className="card-body">
+                <span className="card-title">{item.title}</span>
+                <span className="card-meta">
+                    {item.year || 'n/a'} · {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                </span>
+                <button onClick={() => addToWatchList(item)}>+ Add</button>
+            </div>
+        </li>
+    ))}
+</ul>
     </main>
   );
 

@@ -5,7 +5,7 @@ export async function PUT(request, { params }) {
     const { id } = await params;
 
     let body;
-    try { 
+    try {
         body = await request.json();
     } catch {
         return Response.json({ error: 'Invalid JSON' }, { status: 400 });
